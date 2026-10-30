@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0B0B0F</color>
+    <color name="surface">#181818</color>
+    <color name="surface_alt">#242424</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B3B3B3</color>
+    <color name="accent">#1DB954</color>
+    <color name="accent_dark">#169C46</color>
+    <color name="on_accent">#000000</color>
+    <color name="divider">#2A2A2A</color>
+    <color name="row_even">#121216</color>
+    <color name="row_odd">#181818</color>
+    <color name="row_current">#1F1DB954</color>
+    <color name="badge_bg">#1F1DB954</color>
+    <color name="ic_launcher_background">#1DB954</color>
+
+    <color name="player_bg">#0B0B0F</color>
+    <color name="player_surface">#181818</color>
+    <color name="player_text">#FFFFFF</color>
+    <color name="player_text_secondary">#B3B3B3</color>
+    <color name="player_gradient_top">#173A26</color>
+</resources>

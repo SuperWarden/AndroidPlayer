@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Плеер · урок 9</string>
+    <string name="brand">RCode Music</string>
+    <string name="greeting">С возвращением</string>
+    <string name="library_title">Твоя музыка</string>
+    <string name="hot_badge">🔥</string>
+    <string name="toast_will_play">Выбран трек «%1$s»</string>
+
+    <string name="one">%d трек</string>
+    <string name="few">%d трека</string>
+    <string name="many">%d треков</string>
+    <string name="other">%d треков</string>
+</resources>
