@@ -1,0 +1,30 @@
+package com.rcode.player.lesson12
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+import com.rcode.player.lesson09.Track
+
+@Dao
+interface TrackDao {
+    @Query("SELECT * FROM tracks ORDER BY id DESC")
+    suspend fun getAll(): List<Track>
+
+    @Query("SELECT * FROM tracks WHERE isFavorite = 1 ORDER BY id DESC")
+    suspend fun getFavorite(): List<Track>
+
+    @Query("SELECT COUNT(*) FROM tracks")
+    suspend fun countTracks(): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun addTrack(track: Track): Long
+
+    @Update
+    suspend fun updateTrack(track: Track)
+
+    @Delete
+    suspend fun deleteTrack(track: Track)
+}

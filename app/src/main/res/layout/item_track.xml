@@ -31,7 +31,7 @@
         android:textSize="14sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/tvArtist"
-        app:layout_constraintEnd_toStartOf="@id/tvHot"
+        app:layout_constraintEnd_toStartOf="@id/btnMore"
         app:layout_constraintStart_toEndOf="@id/ivCover"
         app:layout_constraintTop_toTopOf="@id/ivCover"
         app:layout_constraintVertical_chainStyle="packed"
@@ -49,26 +49,22 @@
         android:textColor="@color/text_secondary"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="@id/ivCover"
-        app:layout_constraintEnd_toStartOf="@id/tvHot"
+        app:layout_constraintEnd_toStartOf="@id/btnMore"
         app:layout_constraintStart_toEndOf="@id/ivCover"
         app:layout_constraintTop_toBottomOf="@id/tvTitle"
         tools:text="RCode Studio · 0:20" />
 
-    <TextView
-        android:id="@+id/tvHot"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_badge"
-        android:paddingStart="6dp"
-        android:paddingTop="2dp"
-        android:paddingEnd="6dp"
-        android:paddingBottom="2dp"
-        android:text="@string/hot_badge"
-        android:textSize="11sp"
-        android:visibility="gone"
+    <ImageButton
+        android:id="@+id/btnMore"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_ripple_circle"
+        android:contentDescription="@string/delete_track"
+        android:padding="10dp"
+        android:src="@drawable/ic_more"
+        app:tint="@color/text_secondary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="visible" />
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

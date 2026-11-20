@@ -9,12 +9,12 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.rcode.player.R
 import com.rcode.player.lesson09.Track
-import com.rcode.player.lesson09.TrackRepository
 import com.rcode.player.lesson09.formatDuration
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import com.rcode.player.lesson10.playback.PlayerConnection
 import com.rcode.player.lesson10.playback.playTracks
+import com.rcode.player.lesson12.DemoTracks
 
 /**
  * УРОК 10 · экран плеера. Эталон.
@@ -74,7 +74,7 @@ class PlayerActivity : AppCompatActivity() {
         btnPlay = findViewById(R.id.btnPlay)
 
         requestedId = intent.getIntExtra(EXTRA_TRACK_ID, -1)
-        TrackRepository.tracks.find { it.id == requestedId }?.let { show(it) }
+        DemoTracks.all.find { it.id == requestedId }?.let { show(it) }
 
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener { finish() }
         btnPlay.setOnClickListener { toggle() }
@@ -100,10 +100,10 @@ class PlayerActivity : AppCompatActivity() {
         })
 
         PlayerConnection.whenReady { controller ->
-            val index = TrackRepository.tracks.indexOfFirst { it.id == requestedId }
+            val index = DemoTracks.all.indexOfFirst { it.id == requestedId }
             val currentId = controller.currentMediaItem?.mediaId
             if (index >= 0 && currentId != requestedId.toString()) {
-                controller.playTracks(this, TrackRepository.tracks, index)
+                controller.playTracks(this, DemoTracks.all, index)
             }
             if (!listenerAttached) {
                 controller.addListener(listener)
@@ -143,7 +143,7 @@ class PlayerActivity : AppCompatActivity() {
 
     private fun showCurrent() {
         val id = PlayerConnection.controller?.currentMediaItem?.mediaId?.toIntOrNull() ?: return
-        TrackRepository.tracks.find { it.id == id }?.let { show(it) }
+        DemoTracks.all.find { it.id == id }?.let { show(it) }
         val duration = PlayerConnection.controller?.duration ?: return
         if (duration > 0) {
             seekBar.max = duration.toInt()

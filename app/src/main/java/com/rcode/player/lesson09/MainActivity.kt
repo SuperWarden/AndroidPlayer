@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.rcode.player.R
 import com.rcode.player.lesson10.PlayerActivity
 import com.rcode.player.lesson11.SettingsActivity
+import com.rcode.player.lesson12.DemoTracks
 
 class MainActivity : AppCompatActivity() {
 
@@ -19,13 +20,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val tracks = TrackRepository.tracks
+        val all = DemoTracks.all
         findViewById<TextView>(R.id.tvCount).text = resources.getQuantityString(R.plurals.tracks_count,
-            tracks.size, tracks.size)
+            all.size, all.size)
 
         val rvTracks = findViewById<RecyclerView>(R.id.rvTracks)
         rvTracks.layoutManager = LinearLayoutManager(this)
-        rvTracks.adapter = TrackAdapter(tracks) {track ->
+        rvTracks.adapter = TrackAdapter(tracks = all) {track ->
             startActivity(Intent(this, PlayerActivity::class.java).apply {
                 putExtra(PlayerActivity.EXTRA_TRACK_ID, track.id)
             })
