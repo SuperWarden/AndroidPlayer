@@ -1,14 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Плеер · урок 9</string>
+    <string name="app_name">RCode Music</string>
     <string name="brand">RCode Music</string>
     <string name="greeting">С возвращением</string>
     <string name="library_title">Твоя музыка</string>
+    <string name="add_to_library">В мои треки</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_theme">Оформление</string>
+    <string name="settings_theme_system">Как в системе</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_version">Версия %1$s</string>
+    <string name="settings_about_text">Учебный музыкальный плеер курса Android в RCode.\nДемо-музыка и обложки созданы специально для занятий.</string>
+    <string name="settings_about_tech">Media3 · Room · Retrofit · Glide · Корутины</string>
+    <string name="settings_footer">Сделано на JavaPro · RCode</string>
+    <string name="track_added">Добавлен в библиотеку</string>
+    <string name="track_already">Уже в библиотеке</string>
+    <string name="search_hint">Поиск</string>
+    <string name="search">Найти</string>
+    <string name="library">Все треки</string>
+    <string name="favorites">Избранное</string>
+    <string name="track_meta">%1$s · %2$s · %3$s</string>
+    <string name="badge_demo">демо</string>
+    <string name="badge_preview">превью</string>
+    <string name="delete_track">Удалить</string>
+    <string name="network_error">Нет сети или iTunes не ответил</string>
+    <string name="search_empty">Ничего не нашлось</string>
+    <string name="preview_label">превью 0:30</string>
     <string name="hot_badge">🔥</string>
-    <string name="toast_will_play">Выбран трек «%1$s»</string>
+    <string name="now_playing">Сейчас играет</string>
+    <string name="back">Назад</string>
+    <string name="play">Воспроизвести</string>
+    <string name="pause">Пауза</string>
+    <string name="previous">Предыдущий</string>
+    <string name="next">Следующий</string>
+    <string name="time_zero">0:00</string>
+    <string name="playback_error">Не удалось включить трек</string>
 
-    <string name="one">%d трек</string>
-    <string name="few">%d трека</string>
-    <string name="many">%d треков</string>
-    <string name="other">%d треков</string>
+    <plurals name="tracks_count">
+        <item quantity="one">%d трек</item>
+        <item quantity="few">%d трека</item>
+        <item quantity="many">%d треков</item>
+        <item quantity="other">%d треков</item>
+    </plurals>
 </resources>
