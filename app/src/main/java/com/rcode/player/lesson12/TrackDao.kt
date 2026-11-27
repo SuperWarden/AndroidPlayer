@@ -22,6 +22,9 @@ interface TrackDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addTrack(track: Track): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(tracks: List<Track>)
+
     @Update
     suspend fun updateTrack(track: Track)
 

@@ -1,5 +1,6 @@
 package com.rcode.player.lesson09
 
+import android.annotation.SuppressLint
 import android.graphics.Color
 import android.text.Layout
 import android.view.LayoutInflater
@@ -21,11 +22,13 @@ class TrackAdapter(
 
     private val tracks = mutableListOf<Track>()
     var selectedId: Int = -1
+        @SuppressLint("NotifyDataSetChanged")
         set(value) {
             field = value
             notifyDataSetChanged()
         }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun submit(list: List<Track>) {
         tracks.clear()
         tracks.addAll(list)

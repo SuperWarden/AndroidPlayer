@@ -6,7 +6,6 @@ import com.rcode.player.R
 
 @Entity(tableName = "tracks")
 data class Track(
-    @PrimaryKey(autoGenerate = true)
     val title: String,
     val artist: String,
     val durationSec: Int,
@@ -16,7 +15,8 @@ data class Track(
     val previewUrl: String? = null,
     val artworkUrl: String? = null,
     val isFavorite: Boolean? = false,
-    val id: Int? = 0
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0
 )
 
 fun formatDuration(sec: Int): String = "%d:%02d".format(sec / 60, sec % 60)
