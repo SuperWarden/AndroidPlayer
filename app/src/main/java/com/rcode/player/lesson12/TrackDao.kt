@@ -19,8 +19,14 @@ interface TrackDao {
     @Query("SELECT COUNT(*) FROM tracks")
     suspend fun countTracks(): Int
 
+    @Query("SELECT * FROM tracks WHERE previewUrl = :url LIMIT 1")
+    suspend fun findByPreviewURL(url: String): Track?
+
+    @Query("SELECT * FROM tracks WHERE title = :title AND artist = :artist LIMIT 1")
+    suspend fun findByPreviewTitleAndArtist(title: String, artist: String): Track?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun addTrack(track: Track): Long
+    suspend fun insertTrack(track: Track): Long
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(tracks: List<Track>)

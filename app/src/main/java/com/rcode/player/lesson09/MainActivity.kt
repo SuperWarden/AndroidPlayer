@@ -17,6 +17,7 @@ import com.rcode.player.lesson10.PlayerActivity
 import com.rcode.player.lesson11.SettingsActivity
 import com.rcode.player.lesson12.DemoTracks
 import com.rcode.player.lesson12.Library
+import com.rcode.player.lesson13.TrackRepository
 import com.rcode.player.lesson14.network.Network
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -27,12 +28,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adapter: TrackAdapter
     private lateinit var tvCount: TextView
     private lateinit var etSearch: EditText
+    private lateinit var repository: TrackRepository
 
     private var beforeSearch: List<Track> = DemoTracks.all
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        repository = TrackRepository(this)
 
         tvCount = findViewById(R.id.tvCount)
         etSearch = findViewById(R.id.etSearch)
@@ -44,7 +48,8 @@ class MainActivity : AppCompatActivity() {
                     putExtra(PlayerActivity.EXTRA_TRACK_ID, track.id)
                 })
             },
-            onDelete = { _ -> }
+            onDelete = { _ -> },
+            onAddTrack = {track -> addTrackFromSearch(track)}
         )
 
         findViewById<RecyclerView>(R.id.rvTracks).apply {
@@ -110,5 +115,26 @@ class MainActivity : AppCompatActivity() {
     private fun hideKeyboard() {
         getSystemService(InputMethodManager::class.java)
             ?.hideSoftInputFromWindow(etSearch.windowToken, 0)
+    }
+
+    private fun addTrackFromSearch(track: Track) {
+        lifecycleScope.launch {
+            val added = withContext(Dispatchers.IO) { repository.addTrack(track) }
+            if (!added) {
+                Toast.makeText(this@MainActivity, R.string.track_already,
+                    Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            Toast.makeText(this@MainActivity, R.string.track_added,
+                Toast.LENGTH_SHORT).show()
+            loadTracks()
+        }
+    }
+
+    private fun loadTracks() {
+        lifecycleScope.launch {
+            val list = withContext(Dispatchers.IO) { repository.loadLibrary() }
+            showList(list)
+        }
     }
 }

@@ -18,7 +18,8 @@ import com.rcode.player.lesson12.DemoTracks
 class TrackAdapter(
     private val onTrackClick: (Track) -> Unit,
     private val onDelete: (Track) -> Unit = {},
-    private val onTrackLongClick: (Track) -> Unit = {}
+    private val onTrackLongClick: (Track) -> Unit = {},
+    private val onAddTrack: (Track) -> Unit = {}
 ) : RecyclerView.Adapter<TrackAdapter.TrackViewHolder>() {
 
     private val tracks = mutableListOf<Track>()
@@ -43,6 +44,7 @@ class TrackAdapter(
         val tvTitle: TextView = view.findViewById(R.id.tvTitle)
         val tvArtist: TextView = view.findViewById(R.id.tvArtist)
         val btnMore: ImageView = view.findViewById(R.id.btnMore)
+        val btnAdd: ImageView = view.findViewById(R.id.btnAdd)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TrackViewHolder {
@@ -102,5 +104,6 @@ class TrackAdapter(
             onTrackLongClick(track)
             true
         }
+        holder.btnAdd.setOnClickListener { onAddTrack(track) }
     }
 }

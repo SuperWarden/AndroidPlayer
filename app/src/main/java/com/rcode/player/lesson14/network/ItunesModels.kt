@@ -11,7 +11,7 @@ data class ITunesResponse(
 data class ITunesTrack(
     @SerializedName("trackName") val trackName: String? = null,
     @SerializedName("artistName") val artistName: String? = null,
-    @SerializedName("artWorkUrl100") val artworkUrl: String? = null,
+    @SerializedName("artworkUrl100") val artworkUrl: String? = null,
     @SerializedName("previewUrl") val previewUrl: String? = null,
     @SerializedName("trackTimeMillis") val trackTimeMillis: Int? = null
 )

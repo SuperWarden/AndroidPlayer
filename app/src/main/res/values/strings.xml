@@ -25,7 +25,7 @@
     <string name="badge_demo">демо</string>
     <string name="badge_preview">превью</string>
     <string name="delete_track">Удалить</string>
-    <string name="network_error">Нет сети или iTunes не ответил</string>
+    <string name="network_error">Нет сети или iTunes ответил</string>
     <string name="search_empty">Ничего не нашлось</string>
     <string name="preview_label">превью 0:30</string>
     <string name="hot_badge">🔥</string>

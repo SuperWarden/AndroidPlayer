@@ -18,7 +18,14 @@ class TrackRepository(context: Context) {
         return dao.getAll()
     }
 
-    suspend fun addTrack(track: Track) = dao.addTrack(track)
+    suspend fun addTrack(track: Track): Boolean {
+        val url = track.previewUrl
+        val byUrl = !url.isNullOrBlank() && dao.findByPreviewURL(url) != null
+        val byName = dao.findByPreviewTitleAndArtist(track.title, track.artist) != null
+        if (byUrl || byName) return false
+        dao.insertTrack(track)
+        return true
+    }
     suspend fun deleteTrack(track: Track) = dao.deleteTrack(track)
     suspend fun updateTrack(newTrack: Track) = dao.updateTrack(newTrack)
     suspend fun getFavorites(): List<Track> = dao.getFavorite()
