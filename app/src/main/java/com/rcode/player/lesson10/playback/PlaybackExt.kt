@@ -9,8 +9,18 @@ import com.rcode.player.lesson09.Track
 import androidx.core.net.toUri
 
 fun Track.toMediaItem(context: Context): MediaItem {
-    val uri = "android.resource://${context.packageName}/$rawResId".toUri()
-    val artwork = "android.resource://${context.packageName}/$coverResId".toUri()
+    val uri = if (!previewUrl.isNullOrBlank()) {
+        previewUrl.toUri()
+    } else {
+        "android.resource://${context.packageName}/$rawResId".toUri()
+    }
+    val artwork = if (!artworkUrl.isNullOrBlank()) {
+        artworkUrl.toUri()
+    } else if (coverResId != 0) {
+        "android.resource://${context.packageName}/$coverResId".toUri()
+    } else {
+        null
+    }
     return MediaItem.Builder()
         .setMediaId(id.toString())
         .setUri(uri)

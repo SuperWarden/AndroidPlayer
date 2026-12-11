@@ -9,7 +9,7 @@ data class Track(
     val title: String,
     val artist: String,
     val durationSec: Int,
-    val coverResId: Int,
+    val coverResId: Int = 0,
     val rawResId: Int = 0,
     val playsCount: Int = 0,
     val previewUrl: String? = null,

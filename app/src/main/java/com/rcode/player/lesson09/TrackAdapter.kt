@@ -11,6 +11,7 @@ import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.rcode.player.R
 import com.rcode.player.lesson12.DemoTracks
 
@@ -74,11 +75,16 @@ class TrackAdapter(
         )
 
         val coverRes = DemoTracks.coverFor(track)
-        if (coverRes != 0) {
-            holder.ivCover.setImageResource(coverRes)
-        } else {
-            holder.ivCover.setImageResource(R.drawable.cover_placeholder)
+        val image: Any = when {
+            !track.artworkUrl.isNullOrBlank() -> track.artworkUrl
+            coverRes != 0 -> coverRes
+            else -> R.drawable.cover_placeholder
         }
+        Glide.with(holder.ivCover)
+            .load(image)
+            .placeholder(R.drawable.cover_placeholder)
+            .error(R.drawable.cover_placeholder)
+            .into(holder.ivCover)
 
         holder.itemView.setBackgroundColor(Color.TRANSPARENT)
         holder.btnMore.setOnClickListener {
