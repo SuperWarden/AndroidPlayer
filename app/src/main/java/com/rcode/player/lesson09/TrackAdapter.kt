@@ -6,11 +6,16 @@ import android.text.Layout
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
+import androidx.annotation.OptIn
 import androidx.core.content.ContextCompat
+import androidx.media3.common.util.Log
+import androidx.media3.common.util.UnstableApi
 import androidx.recyclerview.widget.RecyclerView
+import androidx.transition.Visibility
 import com.bumptech.glide.Glide
 import com.rcode.player.R
 import com.rcode.player.lesson12.DemoTracks
@@ -19,11 +24,21 @@ class TrackAdapter(
     private val onTrackClick: (Track) -> Unit,
     private val onDelete: (Track) -> Unit = {},
     private val onTrackLongClick: (Track) -> Unit = {},
-    private val onAddTrack: (Track) -> Unit = {}
+    private val onAddTrack: (Track) -> Unit = {},
+    private val onFavoriteClick: (Track) -> Unit = {}
 ) : RecyclerView.Adapter<TrackAdapter.TrackViewHolder>() {
+
+    private val TAG: String = "TrackAdapter"
 
     private val tracks = mutableListOf<Track>()
     var selectedId: Int = -1
+        @SuppressLint("NotifyDataSetChanged")
+        set(value) {
+            field = value
+            notifyDataSetChanged()
+        }
+
+    var searchMode: Boolean = false
         @SuppressLint("NotifyDataSetChanged")
         set(value) {
             field = value
@@ -37,7 +52,7 @@ class TrackAdapter(
         notifyDataSetChanged()
     }
 
-    fun currentList(): List<Track> = tracks.toList()
+    fun currentList(): MutableList<Track> = tracks
 
     class TrackViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val ivCover: ImageView = view.findViewById(R.id.ivCover)
@@ -45,6 +60,7 @@ class TrackAdapter(
         val tvArtist: TextView = view.findViewById(R.id.tvArtist)
         val btnMore: ImageView = view.findViewById(R.id.btnMore)
         val btnAdd: ImageView = view.findViewById(R.id.btnAdd)
+        val cbFavorite: CheckBox = view.findViewById(R.id.cbFavorite)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TrackViewHolder {
@@ -55,11 +71,14 @@ class TrackAdapter(
 
     override fun getItemCount() = tracks.size
 
+    @OptIn(UnstableApi::class)
     override fun onBindViewHolder(holder: TrackViewHolder, position: Int) {
         val track = tracks[position]
         val context = holder.itemView.context
         val playing = track.id == selectedId
 
+        holder.btnAdd.visibility = if (searchMode) View.VISIBLE else View.GONE
+        holder.cbFavorite.visibility = if (searchMode) View.GONE else View.VISIBLE
         holder.tvTitle.text = track.title
         holder.tvTitle.setTextColor(
             ContextCompat.getColor(context, if (playing) R.color.accent else R.color.text_primary)
@@ -94,6 +113,7 @@ class TrackAdapter(
                 menu.add(0, 0, 0, R.string.delete_track)
                 setOnMenuItemClickListener {
                     onDelete(track)
+                    Log.i(TAG, "On delete called")
                     true
                 }
                 show()
@@ -105,5 +125,11 @@ class TrackAdapter(
             true
         }
         holder.btnAdd.setOnClickListener { onAddTrack(track) }
+        holder.cbFavorite.setOnClickListener {
+            Log.i(TAG, "isSelected: ${holder.cbFavorite.isSelected}")
+            track.isFavorite = holder.cbFavorite.isSelected
+            Log.i(TAG, "Track favorite: ${track.isFavorite}")
+            onFavoriteClick(track)
+        }
     }
 }

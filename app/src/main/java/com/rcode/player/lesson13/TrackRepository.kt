@@ -28,5 +28,5 @@ class TrackRepository(context: Context) {
     }
     suspend fun deleteTrack(track: Track) = dao.deleteTrack(track)
     suspend fun updateTrack(newTrack: Track) = dao.updateTrack(newTrack)
-    suspend fun getFavorites(): List<Track> = dao.getFavorite()
+    suspend fun getFavorites(): List<Track> = dao.getFavorites()
 }

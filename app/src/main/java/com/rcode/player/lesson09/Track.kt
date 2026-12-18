@@ -14,7 +14,7 @@ data class Track(
     val playsCount: Int = 0,
     val previewUrl: String? = null,
     val artworkUrl: String? = null,
-    val isFavorite: Boolean? = false,
+    var isFavorite: Boolean? = false,
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0
 )

@@ -14,7 +14,7 @@ interface TrackDao {
     suspend fun getAll(): List<Track>
 
     @Query("SELECT * FROM tracks WHERE isFavorite = 1 ORDER BY id DESC")
-    suspend fun getFavorite(): List<Track>
+    suspend fun getFavorites(): List<Track>
 
     @Query("SELECT COUNT(*) FROM tracks")
     suspend fun countTracks(): Int

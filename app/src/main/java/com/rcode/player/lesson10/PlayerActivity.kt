@@ -12,9 +12,11 @@ import com.rcode.player.lesson09.Track
 import com.rcode.player.lesson09.formatDuration
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import com.bumptech.glide.Glide
 import com.rcode.player.lesson10.playback.PlayerConnection
 import com.rcode.player.lesson10.playback.playTracks
 import com.rcode.player.lesson12.DemoTracks
+import com.rcode.player.lesson12.Library
 
 /**
  * УРОК 10 · экран плеера. Эталон.
@@ -74,7 +76,7 @@ class PlayerActivity : AppCompatActivity() {
         btnPlay = findViewById(R.id.btnPlay)
 
         requestedId = intent.getIntExtra(EXTRA_TRACK_ID, -1)
-        DemoTracks.all.find { it.id == requestedId }?.let { show(it) }
+        Library.tracks.find { it.id == requestedId }?.let { show(it) }
 
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener { finish() }
         btnPlay.setOnClickListener { toggle() }
@@ -100,10 +102,10 @@ class PlayerActivity : AppCompatActivity() {
         })
 
         PlayerConnection.whenReady { controller ->
-            val index = DemoTracks.all.indexOfFirst { it.id == requestedId }
+            val index = Library.tracks.indexOfFirst { it.id == requestedId }
             val currentId = controller.currentMediaItem?.mediaId
             if (index >= 0 && currentId != requestedId.toString()) {
-                controller.playTracks(this, DemoTracks.all, index)
+                controller.playTracks(this, Library.tracks, index)
             }
             if (!listenerAttached) {
                 controller.addListener(listener)
@@ -143,7 +145,7 @@ class PlayerActivity : AppCompatActivity() {
 
     private fun showCurrent() {
         val id = PlayerConnection.controller?.currentMediaItem?.mediaId?.toIntOrNull() ?: return
-        DemoTracks.all.find { it.id == id }?.let { show(it) }
+        Library.tracks.find { it.id == id }?.let { show(it) }
         val duration = PlayerConnection.controller?.duration ?: return
         if (duration > 0) {
             seekBar.max = duration.toInt()
@@ -154,8 +156,17 @@ class PlayerActivity : AppCompatActivity() {
     private fun show(track: Track) {
         tvTitle.text = track.title
         tvArtist.text = track.artist
-        ivCover.setImageResource(track.coverResId)
         tvTotal.text = formatDuration(track.durationSec)
+        val coverRes = DemoTracks.coverFor(track)
+        when {
+            !track.artworkUrl.isNullOrBlank() -> Glide.with(this)
+                .load(track.artworkUrl)
+                .placeholder(R.drawable.cover_placeholder)
+                .error(R.drawable.cover_placeholder)
+                .into(ivCover)
+            coverRes != 0 -> ivCover.setImageResource(coverRes)
+            else -> ivCover.setImageResource(R.drawable.cover_placeholder)
+        }
     }
 
     companion object {

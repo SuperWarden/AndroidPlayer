@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.chip.ChipGroup
 import com.rcode.player.R
 import com.rcode.player.lesson10.PlayerActivity
 import com.rcode.player.lesson11.SettingsActivity
@@ -25,10 +26,16 @@ import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
 
+    private val TAG: String = "MainActivity"
+
     private lateinit var adapter: TrackAdapter
     private lateinit var tvCount: TextView
     private lateinit var etSearch: EditText
     private lateinit var repository: TrackRepository
+
+    private lateinit var chips: ChipGroup
+    private var showingFavorites = false
+    private var ignoreChip = false
 
     private var beforeSearch: List<Track> = DemoTracks.all
 
@@ -41,6 +48,8 @@ class MainActivity : AppCompatActivity() {
         tvCount = findViewById(R.id.tvCount)
         etSearch = findViewById(R.id.etSearch)
 
+        chips = findViewById(R.id.chips)
+
         adapter = TrackAdapter(
             onTrackClick = { track ->
                 adapter.selectedId = track.id
@@ -48,8 +57,23 @@ class MainActivity : AppCompatActivity() {
                     putExtra(PlayerActivity.EXTRA_TRACK_ID, track.id)
                 })
             },
-            onDelete = { _ -> },
-            onAddTrack = {track -> addTrackFromSearch(track)}
+            onDelete = { track ->
+                lifecycleScope.launch {
+                    withContext(Dispatchers.Main) {
+                        repository.deleteTrack(track)
+                        loadTracks()
+                    }
+                }
+            },
+            onAddTrack = {track -> addTrackFromSearch(track)},
+            onFavoriteClick = {track ->
+                lifecycleScope.launch {
+                    withContext(Dispatchers.Main) {
+                        repository.updateTrack(track)
+                        //loadTracks()
+                    }
+                }
+            }
         )
 
         findViewById<RecyclerView>(R.id.rvTracks).apply {
@@ -72,13 +96,13 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        showList(beforeSearch)
+        loadTracks()
     }
 
     private fun searchItunes() {
         val query = etSearch.text.toString().trim()
         if (query.isEmpty()) {
-            showList(beforeSearch)
+            loadTracks()
             return
         }
 
@@ -90,7 +114,7 @@ class MainActivity : AppCompatActivity() {
                 }.mapIndexed { index, track ->
                     track.copy(id = -(index + 1))
                 }
-                showList(found)
+                showList(found, fromSearch = true)
             } catch (e: Exception) {
                 Toast.makeText(
                     this@MainActivity,
@@ -101,9 +125,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun showList(list: List<Track>) {
+    private fun showList(list: List<Track>, fromSearch: Boolean = false) {
         Library.tracks = list
         adapter.selectedId = -1
+        adapter.searchMode = fromSearch
         adapter.submit(list)
         tvCount.text = if (list.isEmpty()) {
             getString(R.string.search_empty)
@@ -133,7 +158,16 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadTracks() {
         lifecycleScope.launch {
-            val list = withContext(Dispatchers.IO) { repository.loadLibrary() }
+            val list = withContext(Dispatchers.IO) {
+                if (showingFavorites)
+                    repository.getFavorites()
+                else
+                    repository.loadLibrary()
+            }
+            Library.tracks = list
+            adapter.searchMode = false
+            adapter.submit(list)
+            tvCount.text = resources.getQuantityString(R.plurals.tracks_count, list.size, list.size)
             showList(list)
         }
     }

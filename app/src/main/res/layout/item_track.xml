@@ -66,7 +66,7 @@
 
         android:layout_marginEnd="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/btnAdd"
+        app:layout_constraintEnd_toStartOf="@id/cbFavorite"
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageButton
@@ -74,12 +74,24 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:background="@drawable/bg_ripple_circle"
-        android:contentDescription="@string/delete_track"
+        android:contentDescription="@string/add_to_library"
         android:padding="10dp"
         android:src="@drawable/ic_add"
         app:tint="@color/text_secondary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+        <CheckBox
+            android:id="@+id/cbFavorite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:button="@null"
+            android:background="@drawable/favorite_checkbox_image_selector"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnAdd"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginEnd="5dp"/>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
