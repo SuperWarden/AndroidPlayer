@@ -66,14 +66,7 @@ class MainActivity : AppCompatActivity() {
                 }
             },
             onAddTrack = {track -> addTrackFromSearch(track)},
-            onFavoriteClick = {track ->
-                lifecycleScope.launch {
-                    withContext(Dispatchers.Main) {
-                        repository.updateTrack(track)
-                        //loadTracks()
-                    }
-                }
-            }
+            onFavoriteClick = {track -> toggleFavorite(track) }
         )
 
         findViewById<RecyclerView>(R.id.rvTracks).apply {
@@ -96,6 +89,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        chips.setOnCheckedStateChangeListener { _, checkedIds ->
+            if (ignoreChip) return@setOnCheckedStateChangeListener
+            showingFavorites = checkedIds.contains(R.id.chipFavorite)
+            loadTracks()
+        }
+
         loadTracks()
     }
 
@@ -114,8 +113,14 @@ class MainActivity : AppCompatActivity() {
                 }.mapIndexed { index, track ->
                     track.copy(id = -(index + 1))
                 }
+
+                showingFavorites = false
+                ignoreChip = true
+                chips.check(R.id.chipAll)
+                ignoreChip = false
+
                 showList(found, fromSearch = true)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 Toast.makeText(
                     this@MainActivity,
                     R.string.network_error,
@@ -126,7 +131,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showList(list: List<Track>, fromSearch: Boolean = false) {
-        Library.tracks = list
         adapter.selectedId = -1
         adapter.searchMode = fromSearch
         adapter.submit(list)
@@ -150,13 +154,29 @@ class MainActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT).show()
                 return@launch
             }
+
+            showingFavorites = false
+            ignoreChip = true
+            chips.check(R.id.chipAll)
+            ignoreChip = false
+
             Toast.makeText(this@MainActivity, R.string.track_added,
                 Toast.LENGTH_SHORT).show()
             loadTracks()
         }
     }
 
+    private fun toggleFavorite(track: Track) {
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                repository.updateTrack(track.copy(isFavorite = !(track.isFavorite ?: true)))
+            }
+            loadTracks()
+        }
+    }
+
     private fun loadTracks() {
+
         lifecycleScope.launch {
             val list = withContext(Dispatchers.IO) {
                 if (showingFavorites)
@@ -164,9 +184,10 @@ class MainActivity : AppCompatActivity() {
                 else
                     repository.loadLibrary()
             }
-            Library.tracks = list
+            if (!showingFavorites)
+                Library.tracks = list
+
             adapter.searchMode = false
-            adapter.submit(list)
             tvCount.text = resources.getQuantityString(R.plurals.tracks_count, list.size, list.size)
             showList(list)
         }

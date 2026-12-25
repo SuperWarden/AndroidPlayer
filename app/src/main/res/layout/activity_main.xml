@@ -137,14 +137,21 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="parent"
+
+            app:checkedChip="@id/chipAll"
+            app:singleSelection="true"
+            app:selectionRequired="true"
             >
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAll"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+
                 android:text="@string/library"
-                android:textSize="12sp">
+                android:textSize="12sp"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:checked="true">
 
             </com.google.android.material.chip.Chip>
 
@@ -153,8 +160,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/favorites"
-                android:textSize="12sp">
+                android:textSize="12sp"
 
+                style="@style/Widget.Material3.Chip.Filter">
             </com.google.android.material.chip.Chip>
         </com.google.android.material.chip.ChipGroup>
     </LinearLayout>

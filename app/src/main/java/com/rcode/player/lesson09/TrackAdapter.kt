@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
@@ -60,7 +61,7 @@ class TrackAdapter(
         val tvArtist: TextView = view.findViewById(R.id.tvArtist)
         val btnMore: ImageView = view.findViewById(R.id.btnMore)
         val btnAdd: ImageView = view.findViewById(R.id.btnAdd)
-        val cbFavorite: CheckBox = view.findViewById(R.id.cbFavorite)
+        val btnFavorite: ImageButton = view.findViewById(R.id.btnFavorite)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TrackViewHolder {
@@ -78,7 +79,7 @@ class TrackAdapter(
         val playing = track.id == selectedId
 
         holder.btnAdd.visibility = if (searchMode) View.VISIBLE else View.GONE
-        holder.cbFavorite.visibility = if (searchMode) View.GONE else View.VISIBLE
+        holder.btnFavorite.visibility = if (searchMode) View.GONE else View.VISIBLE
         holder.tvTitle.text = track.title
         holder.tvTitle.setTextColor(
             ContextCompat.getColor(context, if (playing) R.color.accent else R.color.text_primary)
@@ -124,12 +125,19 @@ class TrackAdapter(
             onTrackLongClick(track)
             true
         }
+
         holder.btnAdd.setOnClickListener { onAddTrack(track) }
-        holder.cbFavorite.setOnClickListener {
-            Log.i(TAG, "isSelected: ${holder.cbFavorite.isSelected}")
-            track.isFavorite = holder.cbFavorite.isSelected
-            Log.i(TAG, "Track favorite: ${track.isFavorite}")
-            onFavoriteClick(track)
-        }
+
+        holder.btnFavorite.setImageResource(
+            if (track.isFavorite == true) R.drawable.ic_heart_filled else R.drawable.ic_heart
+        )
+
+        holder.btnFavorite.imageTintList = android.content.res.ColorStateList.valueOf(
+            ContextCompat.getColor(
+                context,
+                if (track.isFavorite == true) R.color.accent else R.color.text_secondary
+            )
+        )
+        holder.btnFavorite.setOnClickListener { onFavoriteClick(track) }
     }
 }
